@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LABURO YA: diario digital de empleos y clasificados de Argentina.">
+<title>LABURO YA | Clasificados de empleo</title>
+
+<style>
+:root {
+  --navy: #18344d;
+  --blue: #245b82;
+  --green: #159568;
+  --light: #f3f5f7;
+  --border: #dce2e7;
+  --text: #263746;
+  --muted: #697887;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 24px 0;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  color: #d6e2ec;
+  font-size: 14px;
+}
+
+.header-label {
+  border: 1px solid #668198;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+main {
+  padding: 28px 0 50px;
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 23px;
+}
+
+.section-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* AVISOS LABORALES */
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.job {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 18px;
+  height: auto;
+  min-height: 0;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+
+.job h3 {
+  color: var(--navy);
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.job-company {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.job-location {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.job-description {
+  font-size: 14px;
+  margin-bottom: 13px;
+}
+
+.job-details {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.job a {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.job a:hover {
+  text-decoration: underline;
+}
+
+.job-date {
+  display: block;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid #edf0f2;
+  color: #84909b;
+  font-size: 12px;
+}
+
+/* BUSCADOR */
+
+.search-box {
+  background: white;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.search-button {
+  background: var(--green);
+  color: white;
+}
+
+/* CATEGORÍAS */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.category {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 15px 10px;
+  text-align: center;
+  border-radius: 7px;
+  color: var(--navy);
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.category:hover,
+.category.active {
+  background: var(--navy);
+  color: white;
+}
+
+/* CV */
+
+.cv-box {
+  background: #e7eef4;
+  border: 1px solid #d3e0e9;
+  padding: 25px;
+  border-radius: 9px;
+}
+
+.cv-box h2 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.cv-box p {
+  color: #506273;
+}
+
+.cv-button {
+  background: var(--blue);
+  color: white;
+}
+
+/* PUBLICIDAD */
+
+.ad-box {
+  background: white;
+  border: 2px dashed #aebbc6;
+  padding: 30px 20px;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.ad-box h2 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.ad-box p {
+  color: var(--muted);
+}
+
+.ad-button {
+  background: var(--green);
+  color: white;
+}
+
+.ad-note {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* PIE */
+
+footer {
+  background: var(--navy);
+  color: #d6e2ec;
+  text-align: center;
+  padding: 24px 10px;
+  font-size: 13px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 25px;
+  text-align: center;
+  border-radius: 9px;
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+  .jobs {
+    grid-template-columns: 1fr;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  main {
+    padding-top: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap header-content">
+    <div>
+      <div class="logo">LABURO YA</div>
+      <div class="tagline">El diario de empleos y clasificados</div>
+    </div>
+    <div class="header-label">ARGENTINA</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ÚLTIMOS EMPLEOS -->
+
+  <section class="section" id="empleos">
+    <div class="section-heading">
+      <h2>Últimos empleos publicados</h2>
+      <p>Las oportunidades laborales más recientes.</p>
+    </div>
+
+    <div class="jobs" id="jobsList">
+
+      <article class="job" data-category="deposito" data-zone="caba">
+        <h3>Operario de depósito</h3>
+        <div class="job-company">Empresa: Publicación de ejemplo</div>
+        <div class="job-location">CABA · Buenos Aires</div>
+        <div class="job-description">
+          Se busca personal para tareas de carga, descarga,
+          organización de mercadería y preparación de pedidos.
+        </div>
+        <div class="job-details">
+          Jornada completa · Experiencia deseable.
+        </div>
+        <a href="#buscar">Consultar publicación</a>
+        <span class="job-date">Aviso ilustrativo</span>
+      </article>
+
+      <article class="job" data-category="gastronomia" data-zone="caba">
+        <h3>Ayudante de cocina</h3>
+        <div class="job-company">Empresa: Publicación de ejemplo</div>
+        <div class="job-location">CABA · Buenos Aires</div>
+        <div class="job-description">
+          Se solicita ayudante de cocina para preparación
+          de alimentos, limpieza y asistencia general.
+        </div>
+        <div class="job-details">
+          Jornada completa · Disponibilidad horaria.
+        </div>
+        <a href="#buscar">Consultar publicación</a>
+        <span class="job-date">Aviso ilustrativo</span>
+      </article>
+
+      <article class="job" data-category="comercio" data-zone="zona-sur">
+        <h3>Repositor de mercadería</h3>
+        <div class="job-company">Empresa: Publicación de ejemplo</div>
+        <div class="job-location">Zona Sur · Buenos Aires</div>
+        <div class="job-description">
+          Reposición de productos, control de góndolas,
+          orden del salón y asistencia a clientes.
+        </div>
+        <div class="job-details">
+          Jornada completa · Secundario deseable.
+        </div>
+        <a href="#buscar">Consultar publicación</a>
+        <span class="job-date">Aviso ilustrativo</span>
+      </article>
+
+      <article class="job" data-category="administracion" data-zone="zona-oeste">
+        <h3>Asistente administrativo</h3>
+        <div class="job-company">Empresa: Publicación de ejemplo</div>
+        <div class="job-location">Zona Oeste · Buenos Aires</div>
+        <div class="job-description">
+          Apoyo en tareas administrativas, carga de datos,
+          organización de documentación y atención telefónica.
+        </div>
+        <div class="job-details">
+          Jornada completa · Manejo básico de PC.
+        </div>
+        <a href="#buscar">Consultar publicación</a>
+        <span class="job-date">Aviso ilustrativo</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- BUSCADOR -->
+
+  <section class="section" id="buscar">
+    <div class="search-box">
+      <div class="section-heading">
+        <h2>¿Qué trabajo estás buscando?</h2>
+        <p>Buscá por puesto o ubicación.</p>
+      </div>
+
+      <form class="search-form" id="searchForm">
+        <input id="keyword" type="search"
+          placeholder="Ej.: vendedor, depósito, cocina">
+
+        <select id="area">
+          <option value="">Todas las zonas</option>
+          <option value="caba">CABA</option>
+          <option value="zona-sur">Zona Sur</option>
+          <option value="zona-norte">Zona Norte</option>
+          <option value="zona-oeste">Zona Oeste</option>
+        </select>
+
+        <button class="search-button" type="submit">
+          Buscar empleos
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RUBROS -->
+
+  <section class="section" id="rubros">
+    <div class="section-heading">
+      <h2>Buscá por rubro</h2>
+      <p>Elegí el área laboral que te interesa.</p>
+    </div>
+
+    <div class="categories">
+      <button class="category" data-category="deposito">Depósito y logística</button>
+      <button class="category" data-category="gastronomia">Gastronomía</button>
+      <button class="category" data-category="comercio">Comercio y ventas</button>
+      <button class="category" data-category="construccion">Construcción</button>
+      <button class="category" data-category="administracion">Administración</button>
+      <button class="category" data-category="seguridad">Seguridad</button>
+      <button class="category" data-category="limpieza">Limpieza</button>
+      <button class="category" data-category="produccion">Producción</button>
+    </div>
+  </section>
+
+  <!-- MEJORA TU CV -->
+
+  <section class="section" id="cv">
+    <div class="cv-box">
+      <h2>Mejorá tu CV</h2>
+      <p>
+        Un buen currículum puede ayudarte a conseguir
+        más oportunidades. Aprendé a presentar tu experiencia,
+        habilidades y formación de manera clara.
+      </p>
+      <button class="cv-button"
+        onclick="alert('Próximamente: guía para mejorar tu CV.')">
+        Mejorar mi currículum
+      </button>
+    </div>
+  </section>
+
+  <!-- PUBLICIDAD -->
+
+  <section class="section" id="publicidad">
+    <div class="ad-box">
+      <h2>¿Querés publicitar tu negocio?</h2>
+      <p>
+        Este espacio está abierto para negocios,
+        emprendimientos, mensajes y clasificados particulares.
+      </p>
+      <p><strong>Publicitá durante 3 días.</strong></p>
+
+      <button class="ad-button"
+        onclick="alert('Próximamente: formulario para contratar publicidad.')">
+        Publicitá tu negocio o clasificado
+      </button>
+
+      <span class="ad-note">
+        Espacio publicitario disponible para contratación.
+      </span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  LABURO YA · Diario digital de empleos y clasificados.
+  <br>
+  Argentina.
+</footer>
+
+<script>
+const jobs = Array.from(document.querySelectorAll(".job"));
+const searchForm = document.getElementById("searchForm");
+const keyword = document.getElementById("keyword");
+const area = document.getElementById("area");
+const categories = document.querySelectorAll(".category");
+
+function filterJobs(category = "") {
+  const word = keyword.value.trim().toLowerCase();
+  const zone = area.value;
+  let visible = 0;
+
+  jobs.forEach(job => {
+    const text = job.innerText.toLowerCase();
+    const jobCategory = job.dataset.category;
+    const jobZone = job.dataset.zone;
+
+    const matchesWord = !word || text.includes(word);
+    const matchesZone = !zone || jobZone === zone;
+    const matchesCategory = !category || jobCategory === category;
+
+    const show = matchesWord && matchesZone && matchesCategory;
+    job.style.display = show ? "block" : "none";
+
+    if (show) visible++;
+  });
+
+  let empty = document.getElementById("emptyMessage");
+
+  if (!empty) {
+    empty = document.createElement("div");
+    empty.id = "emptyMessage";
+    empty.className = "empty";
+    empty.innerText = "No encontramos empleos con esos criterios.";
+    document.getElementById("jobsList").appendChild(empty);
+  }
+
+  empty.style.display = visible ? "none" : "block";
+
+  document.getElementById("empleos").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+searchForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  filterJobs();
+});
+
+categories.forEach(button => {
+  button.addEventListener("click", function() {
+    categories.forEach(item => item.classList.remove("active"));
+    this.classList.add("active");
+    filterJobs(this.dataset.category);
+  });
+});
+</script>
+
+</body>
+</html>
