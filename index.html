@@ -8,14 +8,15 @@
 <title>LABURO YA | Clasificados de empleo</title>
 
 <style>
+
 :root {
-  --navy: #18344d;
-  --blue: #245b82;
-  --green: #159568;
-  --light: #f3f5f7;
-  --border: #dce2e7;
-  --text: #263746;
-  --muted: #697887;
+  --navy: #292820;
+  --blue: #51483b;
+  --green: #8b2929;
+  --light: #f3efe3;
+  --border: #b9b09f;
+  --text: #292820;
+  --muted: #70695d;
 }
 
 * {
@@ -24,21 +25,22 @@
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
   background: var(--light);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .wrap {
-  width: min(1100px, 92%);
+  width: min(1200px, 96%);
   margin: auto;
 }
 
 header {
-  background: var(--navy);
-  color: white;
-  padding: 24px 0;
+  background: #292820;
+  color: #fffdf5;
+  padding: 22px 0;
+  border-bottom: 5px solid #8b2929;
 }
 
 .header-content {
@@ -50,25 +52,26 @@ header {
 }
 
 .logo {
-  font-size: 30px;
+  font-family: Georgia, serif;
+  font-size: 36px;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .tagline {
-  color: #d6e2ec;
+  color: #ded6c6;
   font-size: 14px;
 }
 
 .header-label {
-  border: 1px solid #668198;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+  border: 1px solid #c6bba7;
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 main {
-  padding: 28px 0 50px;
+  padding: 25px 0 45px;
 }
 
 .section {
@@ -76,35 +79,39 @@ main {
 }
 
 .section-heading {
-  margin-bottom: 16px;
+  margin-bottom: 15px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid #292820;
 }
 
 .section-heading h2 {
   margin: 0;
-  color: var(--navy);
-  font-size: 23px;
+  color: #292820;
+  font-family: Georgia, serif;
+  font-size: 24px;
 }
 
 .section-heading p {
   margin: 5px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
 }
 
-/* AVISOS LABORALES */
+/* CLASIFICADOS */
 
 .jobs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
   align-items: start;
 }
 
 .job {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 18px;
+  background: #fffdf7;
+  border: 1px solid #b9b09f;
+  border-radius: 0;
+  padding: 12px;
   height: auto;
   min-height: 0;
   align-self: start;
@@ -112,60 +119,66 @@ main {
 }
 
 .job h3 {
-  color: var(--navy);
-  font-size: 18px;
-  margin: 0 0 7px;
+  color: #8b2929;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.25;
+  margin: 0 0 8px;
 }
 
 .job-company {
+  font-family: Arial, sans-serif;
   font-weight: bold;
+  font-size: 12px;
   margin-bottom: 5px;
 }
 
 .job-location {
   color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  margin-bottom: 10px;
 }
 
 .job-description {
-  font-size: 14px;
-  margin-bottom: 13px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  margin-bottom: 10px;
 }
 
 .job-details {
-  font-size: 13px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
   color: var(--muted);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .job a {
   display: inline-block;
-  color: var(--blue);
+  color: #8b2929;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
   font-weight: bold;
-  text-decoration: none;
-}
-
-.job a:hover {
   text-decoration: underline;
 }
 
 .job-date {
   display: block;
-  margin-top: 13px;
-  padding-top: 10px;
-  border-top: 1px solid #edf0f2;
-  color: #84909b;
-  font-size: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #d8d0c1;
+  color: #82796b;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
 }
 
 /* BUSCADOR */
 
 .search-box {
-  background: white;
-  padding: 20px;
+  background: #fffdf7;
+  padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 0;
 }
 
 .search-form {
@@ -176,88 +189,88 @@ main {
 
 input, select {
   width: 100%;
-  padding: 13px;
+  padding: 12px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 14px;
-  background: white;
+  border-radius: 0;
+  font-size: 13px;
+  background: #fffdf7;
 }
 
 button {
   cursor: pointer;
   border: none;
-  border-radius: 6px;
-  padding: 12px 18px;
-  font-size: 14px;
+  border-radius: 0;
+  padding: 11px 15px;
+  font-size: 13px;
   font-weight: bold;
 }
 
 .search-button {
-  background: var(--green);
+  background: #292820;
   color: white;
 }
 
-/* CATEGORÍAS */
+/* RUBROS */
 
 .categories {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 8px;
 }
 
 .category {
-  background: white;
+  background: #fffdf7;
   border: 1px solid var(--border);
-  padding: 15px 10px;
+  padding: 13px 8px;
   text-align: center;
-  border-radius: 7px;
-  color: var(--navy);
-  font-weight: bold;
-  font-size: 14px;
+  border-radius: 0;
+  color: #292820;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .category:hover,
 .category.active {
-  background: var(--navy);
+  background: #8b2929;
   color: white;
 }
 
-/* CV */
+/* CURRICULUM */
 
 .cv-box {
-  background: #e7eef4;
-  border: 1px solid #d3e0e9;
-  padding: 25px;
-  border-radius: 9px;
+  background: #e8e1d2;
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 0;
 }
 
 .cv-box h2 {
-  color: var(--navy);
+  color: #292820;
   margin-top: 0;
 }
 
 .cv-box p {
-  color: #506273;
+  color: #514b41;
 }
 
 .cv-button {
-  background: var(--blue);
+  background: #292820;
   color: white;
 }
 
 /* PUBLICIDAD */
 
 .ad-box {
-  background: white;
-  border: 2px dashed #aebbc6;
-  padding: 30px 20px;
-  border-radius: 9px;
+  background: #fffdf7;
+  border: 2px dashed #9d927f;
+  padding: 28px 18px;
+  border-radius: 0;
   text-align: center;
 }
 
 .ad-box h2 {
-  color: var(--navy);
+  color: #292820;
   margin-top: 0;
 }
 
@@ -266,7 +279,7 @@ button {
 }
 
 .ad-button {
-  background: var(--green);
+  background: #8b2929;
   color: white;
 }
 
@@ -280,23 +293,29 @@ button {
 /* PIE */
 
 footer {
-  background: var(--navy);
-  color: #d6e2ec;
+  background: #292820;
+  color: #ded6c6;
   text-align: center;
   padding: 24px 10px;
-  font-size: 13px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
 }
+
+/* ADAPTACION A PANTALLAS */
 
 .empty {
   grid-column: 1 / -1;
-  background: white;
+  background: #fffdf7;
   border: 1px solid var(--border);
   padding: 25px;
   text-align: center;
-  border-radius: 9px;
 }
 
-/* CELULARES */
+@media (max-width: 900px) {
+  .jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 650px) {
   .jobs {
@@ -312,13 +331,14 @@ footer {
   }
 
   .logo {
-    font-size: 26px;
+    font-size: 29px;
   }
 
   main {
-    padding-top: 20px;
+    padding-top: 18px;
   }
 }
+
 </style>
 </head>
 
